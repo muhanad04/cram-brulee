@@ -1,0 +1,7 @@
+fonttools>=4.50
+numpy
+perfect-freehand>=1.2
+pillow>=10
+resvg_py>=0.3
+shapely>=2
+svgelements>=1.9

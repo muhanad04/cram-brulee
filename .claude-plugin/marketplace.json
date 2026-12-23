@@ -1,0 +1,12 @@
+{
+  "name": "cram-brulee",
+  "description": "Cram Brûlée, a study notes skill",
+  "owner": { "name": "muhanad04" },
+  "plugins": [
+    {
+      "name": "cram-brulee",
+      "source": "./",
+      "description": "Study notes that explain: a short interview, one sample to approve, then illustrated PDFs and practice papers."
+    }
+  ]
+}

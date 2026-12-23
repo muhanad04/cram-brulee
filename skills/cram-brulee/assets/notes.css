@@ -1,0 +1,56 @@
+/* Calm study notes. Change the look through the variables or a css file named in the
+   front matter, so that every file of one course matches and two courses do not. */
+:root {
+  --ink: #222;
+  --soft: #6b6b6b;
+  --line: #cfcfcf;
+  --accent: #24507a;
+  --font: Calibri, Carlito, "Segoe UI", "Noto Sans", "Noto Sans Arabic", "Helvetica Neue", Arial, sans-serif;
+  --size: 11.5pt;
+}
+@page {
+  margin: 17mm 19mm 19mm;
+  @bottom-center { content: counter(page); font: 9pt Calibri, Carlito, sans-serif; color: #8a8a8a; }
+}
+* { box-sizing: border-box; }
+html { font-family: var(--font); font-size: var(--size); line-height: 1.5; color: var(--ink); }
+html[dir="rtl"] { line-height: 1.85; }
+body { margin: 0; }
+body.page-phone { font-size: 1.05em; }
+
+header { margin-bottom: 1.3em; }
+header p { margin: .1em 0 0; color: var(--soft); font-size: 1.05em; }
+h1 { font-size: 1.95em; line-height: 1.2; margin: 0; }
+h2 { font-size: 1.4em; line-height: 1.3; margin: 1.5em 0 .4em; color: var(--accent); }
+h3 { font-size: 1.12em; line-height: 1.35; margin: 1.15em 0 .25em; }
+h4 { font-size: 1em; margin: .9em 0 .2em; }
+h1, h2, h3, h4 { break-after: avoid; break-inside: avoid; }
+.new-page { break-before: page; margin-top: 0; }
+
+p { margin: 0 0 .65em; orphans: 3; widows: 3; }
+p:has(+ ul), p:has(+ ol), p:has(+ table), p:has(+ figure), p:has(+ div.math), p:has(+ pre) { break-after: avoid; }
+ul, ol { margin: 0 0 .8em; padding: 0 1.35em 0 0; padding-inline: 1.35em 0; }
+li { margin-bottom: .32em; break-inside: avoid; }
+li:first-child:not(:last-child) { break-after: avoid; }
+li:last-child:not(:first-child) { break-before: avoid; }
+li > p { margin-bottom: .3em; }
+li::marker { color: var(--accent); }
+strong { font-weight: 700; }
+a { color: inherit; }
+
+figure { margin: .9em 0 1em; text-align: center; break-inside: avoid; }
+figure img, figure svg { max-width: 100%; max-height: 175mm; }
+figcaption { margin-top: .35em; color: var(--soft); font-size: .88em; line-height: 1.4; }
+
+table { width: 100%; border-collapse: collapse; margin: .5em 0 1.1em; font-size: .95em; line-height: 1.4; break-inside: avoid; }
+th { text-align: start; border-bottom: 1.2pt solid var(--ink); padding: .35em .6em; }
+td { vertical-align: top; border-bottom: .5pt solid var(--line); padding: .4em .6em; }
+tr { break-inside: avoid; }
+
+blockquote { margin: .5em 0 .9em; padding: 0 1em; border: 0 solid var(--accent); border-inline-start-width: 2pt; break-inside: avoid; }
+pre { background: #f6f6f6; padding: .7em .9em; font-size: .85em; line-height: 1.45; white-space: pre-wrap; break-inside: avoid; }
+code { font-family: Consolas, "DejaVu Sans Mono", monospace; }
+.question, .keep { break-inside: avoid; }
+.two { columns: 2; column-gap: 8mm; }
+.math { max-width: 100%; }
+div.math { text-align: center; margin: .2em 0 .6em; break-inside: avoid; }

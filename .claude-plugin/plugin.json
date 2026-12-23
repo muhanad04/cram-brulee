@@ -1,0 +1,8 @@
+{
+  "name": "cram-brulee",
+  "description": "Study notes that explain. Reads your course files, asks a few good questions, then makes illustrated notes and practice papers fitted to your exam.",
+  "version": "1.0.0",
+  "author": { "name": "muhanad04" },
+  "license": "MIT",
+  "keywords": ["study-notes", "exam-prep", "revision", "education", "students", "practice-exam"]
+}

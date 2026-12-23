@@ -1,0 +1,6 @@
+QUIZ 2 (returned), question 3, 3/6
+
+Student: t = (52.1 - 50) / 6 = 0.35, 0.35 < 2.045 so accept H0.
+Marker:  You divided by s, not by s/√n. -1
+         We never "accept" H0. -1
+         What does this mean for the batteries? No conclusion in context. -1

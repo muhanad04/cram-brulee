@@ -1,0 +1,105 @@
+title: Practice Final Examination
+header: ["Introductory Statistics"]
+course: Confidence intervals and hypothesis tests
+time: 60 minutes
+total: 30 marks
+key: end
+sections:
+  - title: "Part A: Multiple choice (12 marks)"
+    instructions: Circle the best answer. Each question carries one mark.
+    type: mcq
+    questions:
+      - q: "A sample of 49 parcels has a mean weight of 3.2 kg and a standard deviation of 0.7 kg. What is the standard error of the mean?"
+        options: ["0.01 kg", "0.10 kg", "0.46 kg", "0.70 kg"]
+        answer: B
+        why: "$0.7/\\sqrt{49} = 0.7/7 = 0.1$ kg."
+        trap: "0.70 is the spread of single parcels, and 0.01 comes from dividing by 49 and forgetting the square root."
+      - q: "A city measures the waiting time of 60 patients to learn about all patients this year. The mean waiting time of **all** patients is:"
+        options: ["a statistic, written $\\bar{x}$", "a statistic, written $\\mu$", "a parameter, written $\\bar{x}$", "a parameter, written $\\mu$"]
+        answer: D
+        why: It describes the whole population, so it is a parameter, and the population mean is written with the Greek letter.
+        trap: The mean of the 60 measured patients would be the statistic.
+      - q: "A researcher wants an interval that is half as wide, with the same confidence level and a similar spread. How large should the new sample be?"
+        options: ["Half as large", "Twice as large", "Three times as large", "Four times as large"]
+        answer: D
+        why: The width depends on $\sqrt{n}$, and the square root of 4 is 2.
+        trap: Twice as many people make the interval narrower, but only by about 30%.
+      - q: "Which change makes a confidence interval **wider**?"
+        options: ["Going from 95% to 99% confidence", "Measuring 80 people, not 40", "Finding a smaller spread in the data", "Finding a mean that is further from zero"]
+        answer: A
+        why: To miss the true mean less often, the interval has to be longer.
+        trap: The size of the mean moves the interval along the line but does not change its width.
+      - q: "A 95% confidence interval for the mean age of a club's members is 31 to 37. Which statement is correct?"
+        options: ["95% of the members are between 31 and 37", "95% of all samples have a mean between 31 and 37", "The method catches the true mean 95% of the time", "The mean of this sample is probably not 34"]
+        answer: C
+        why: The 95% describes how often the method works when it is repeated.
+        trap: The interval is about the mean and not about single members. Reading it as "95% of the members" is the most common mistake.
+      - q: "A bus company says that its buses are 4 minutes late on average. A passenger thinks that they are later than that. Which hypotheses fit?"
+        options: ["$H_0: \\mu = 4$, $H_1: \\mu > 4$", "$H_0: \\mu > 4$, $H_1: \\mu = 4$", "$H_0: \\bar{x} = 4$, $H_1: \\bar{x} > 4$", "$H_0: \\mu = 4$, $H_1: \\mu \\ne 4$"]
+        answer: A
+        why: The claim with the equals sign is $H_0$, and what the passenger suspects is $H_1$.
+        trap: Hypotheses are about the population, so $\bar{x}$ never appears in them.
+      - q: "In a two-sided test at the 5% level, $t = 1.8$ and the critical value is 2.05. What is the right decision?"
+        options: ["Accept $H_0$, because it is true", "Reject $H_0$, because $t$ is positive", "Do not reject $H_0$ at this level", "Reject $H_0$ at the 1% level only"]
+        answer: C
+        why: 1.8 is smaller than 2.05, so the result is not rare enough.
+        trap: The test has not shown that $H_0$ is true. It has only failed to find evidence against it.
+      - q: "A test of a new fertiliser gives $p = 0.03$. What does the 0.03 mean?"
+        options: ["The chance that the fertiliser works is 3%", "If it had no effect, a result like this would be rare", "The plants grew 3% taller than the others", "There is a 3% chance that $H_0$ is true"]
+        answer: B
+        why: A p-value starts by assuming that $H_0$ is true and asks how unusual the data would then be.
+        trap: "Reading it as a 3% chance that $H_0$ is true turns the sentence around, and this is the mistake that the course warns about."
+      - q: "A smoke alarm rings although there is no fire. If $H_0$ is \"there is no fire\", what is this?"
+        options: ["A Type I error", "A Type II error", "The power of the test", "A correct decision"]
+        answer: A
+        why: A true $H_0$ was rejected, which is a false alarm.
+        trap: A Type II error would be a fire with no alarm.
+      - q: "A team lowers $\\alpha$ from 0.05 to 0.01 and changes nothing else. What happens?"
+        options: ["Both kinds of error become rarer", "Type I errors become rarer, Type II more common", "Type II errors become rarer, Type I more common", "The power of the test becomes greater"]
+        answer: B
+        why: It is now harder to reject $H_0$, so there are fewer false alarms and more misses.
+        trap: Only a larger sample can make both errors rarer.
+      - q: "The 95% interval for the mean length of a bolt is 49.6 mm to 50.3 mm. A two-sided test of $H_0: \\mu = 50$ at the 5% level would:"
+        options: ["reject $H_0$, because 50 is not the middle", "reject $H_0$, because the interval is narrow", "need the p-value before anyone can decide", "not reject $H_0$, because 50 is inside it"]
+        answer: D
+        why: For a two-sided test at 5%, the values inside the 95% interval are the ones that are not rejected.
+        trap: The interval is centred on the sample mean, so the claimed value does not have to be the middle.
+      - q: "A website tests a new button on 2 million visitors. Clicks rise from 4.00% to 4.07%, with $p = 0.01$. What is the best reading?"
+        options: ["The rise is large enough to matter, because $p$ is small", "The rise is probably real but may not matter", "The rise is chance, because it is small", "The sample is too large for a test"]
+        answer: B
+        why: The small p-value says that the rise is probably real, and 0.07 of a percentage point may still be too small to be useful.
+        trap: A p-value measures how surprising a result is. It does not measure how large it is.
+  - title: "Part B: True or false (4 marks)"
+    instructions: Write T or F on the line. Each statement carries one mark.
+    type: truefalse
+    questions:
+      - {q: "The hypotheses should be written before anyone looks at the data.", answer: true, why: "Choosing the side afterwards makes a false alarm more likely."}
+      - {q: "With $n = 20$, the t table is read at $df = 20$.", answer: false, why: "$df = n - 1 = 19$."}
+      - {q: "If a test does not reject $H_0$, the sample may have been too small to show a real difference.", answer: true, why: "This would be a Type II error, and larger samples make it rarer."}
+      - {q: "The averages of large samples follow a bell-shaped curve only if the population does.", answer: false, why: "The central limit theorem says that the averages do so even when the population does not."}
+  - title: "Part C: Problems (14 marks)"
+    instructions: Show all your working. Use the values given from the t table.
+    type: open
+    questions:
+      - q: "A bakery sells loaves that should weigh 800 g on average. An inspector suspects that they weigh **less**. A random sample of 16 loaves has a mean of 796 g and a standard deviation of 8 g. Assume that the weights are roughly bell-shaped. Test the suspicion at the 5% level. (For $df = 15$, the one-sided critical value is 1.753 and the two-sided one is 2.131.)"
+        marks: 8
+        lines: 10
+        answer: |
+          $H_0: \mu = 800$ and $H_1: \mu < 800$, where $\mu$ is the mean weight of all the loaves.
+
+          $SE = 8/\sqrt{16} = 2$ g, so $t = \dfrac{796 - 800}{2} = -2$ with $df = 15$.
+
+          The suspicion is "less than", so the test is one-sided and we reject $H_0$ if $t$ is below $-1.753$. Since $-2 < -1.753$, we reject $H_0$.
+
+          There is evidence at the 5% level that the loaves weigh less than 800 g on average.
+        marking: "2 marks for the hypotheses, 2 for the standard error, 1 for t, 1 for the one-sided value, 1 for the decision, 1 for the conclusion about the loaves. With the two-sided value 2.131 the decision would change, so the choice of side matters here."
+      - q: "Twenty students recorded how long they studied on one evening. The mean was 62 minutes and the standard deviation was 9 minutes. **(a)** Calculate a 95% confidence interval for the mean. (For $df = 19$, $t^{*} = 2.093$.) **(b)** Explain in one sentence what your interval tells us. **(c)** The students were all friends of the researcher. Why does this matter?"
+        marks: 6
+        lines: 8
+        answer: |
+          (a) $SE = 9/\sqrt{20} = 2.01$ and $2.093 \times 2.01 = 4.2$, so the interval is $62 \pm 4.2$, or 57.8 to 66.2 minutes.
+
+          (b) We are 95% confident that the mean study time of the population is between 57.8 and 66.2 minutes.
+
+          (c) The sample is not random. Friends may study in similar ways, so the interval may be wrong for students in general, even though the calculation is correct.
+        marking: "3 marks for (a): standard error, margin, interval. 1 mark for (b), which must name the study time. 2 marks for (c): not random, and what follows from that."

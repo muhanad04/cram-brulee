@@ -1,0 +1,18 @@
+LECTURE 5: ESTIMATION & HYPOTHESIS TESTING (ONE MEAN)
+
+Slide 1  Learning outcomes: CI for μ; one-sample t-test; interpret p; errors
+Slide 2  Parameter vs statistic. x̄ estimates μ, s estimates σ
+Slide 3  Sampling distribution of x̄: centred at μ, SE = s/√n. ↑n ⇒ ↓SE. CLT (n ≥ 30 rule of thumb)
+Slide 4  Point estimate vs interval estimate
+Slide 5  CI: x̄ ± t* · s/√n , df = n − 1
+Slide 6  95% CI means there is a 95% probability that μ lies in the interval.
+Slide 7  Width depends on: confidence level, n, s
+Slide 8  H0 vs H1. Two-sided / one-sided. State BEFORE seeing data
+Slide 9  Test statistic t = (x̄ − μ0)/(s/√n)
+Slide 10 α = 0.05. Reject H0 if |t| > t* or p < α
+Slide 11 p-value: P(result at least this extreme | H0 true)
+Slide 12 NOT the probability that H0 is true!!!  *** students always lose marks here
+Slide 13 Type I (α), Type II (β), power = 1 − β
+Slide 14 Assumptions: random sample, independence, approx normal or large n
+Slide 15 CI–test duality: μ0 outside 95% CI ⇔ reject at 5% (two-sided)
+Slide 16 Statistical vs practical significance

@@ -1,0 +1,7 @@
+STAT 110 Introductory Statistics (outline, extract)
+
+Final examination, 60 minutes, 30 marks. Calculator allowed. Formula sheet and t table provided.
+  Part A  12 multiple-choice questions (12 marks)
+  Part B  4 true/false statements (4 marks)
+  Part C  2 problems, full working required (14 marks)
+Each problem must end with a conclusion in context. "Reject H0" alone earns no conclusion mark.
