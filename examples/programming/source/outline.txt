@@ -1,0 +1,4 @@
+Introduction to Programming with Python
+Final: closed book, written on paper, no computer. 2 hours.
+Q1 trace the output. Q2 find and fix the bug. Q3 write a function.
+*** on a slide = I have asked this before

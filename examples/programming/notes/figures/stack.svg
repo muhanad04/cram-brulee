@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 226" font-family="Calibri, Carlito, sans-serif"><path d="M14 197 H626" stroke="#222" stroke-width="1.4"/>
+<rect x="22.0" y="164" width="74" height="30" rx="4" fill="#e3ecf5" stroke="#24507a" stroke-width="1.8"/>
+<text x="59.0" y="184" font-size="15" fill="#222" text-anchor="middle" font-weight="700">n = 3</text>
+<circle cx="59.0" cy="214" r="10" fill="#24507a"/><text x="59.0" y="219" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">1</text>
+<rect x="108.5" y="164" width="74" height="30" rx="4" fill="#e3ecf5" stroke="#24507a" stroke-width="1.1"/>
+<text x="145.5" y="184" font-size="15" fill="#222" text-anchor="middle" font-weight="400">n = 3</text>
+<rect x="108.5" y="130" width="74" height="30" rx="4" fill="#e3ecf5" stroke="#24507a" stroke-width="1.8"/>
+<text x="145.5" y="150" font-size="15" fill="#222" text-anchor="middle" font-weight="700">n = 2</text>
+<circle cx="145.5" cy="214" r="10" fill="#24507a"/><text x="145.5" y="219" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">2</text>
+<rect x="195.0" y="164" width="74" height="30" rx="4" fill="#e3ecf5" stroke="#24507a" stroke-width="1.1"/>
+<text x="232.0" y="184" font-size="15" fill="#222" text-anchor="middle" font-weight="400">n = 3</text>
+<rect x="195.0" y="130" width="74" height="30" rx="4" fill="#e3ecf5" stroke="#24507a" stroke-width="1.1"/>
+<text x="232.0" y="150" font-size="15" fill="#222" text-anchor="middle" font-weight="400">n = 2</text>
+<rect x="195.0" y="96" width="74" height="30" rx="4" fill="#e3ecf5" stroke="#24507a" stroke-width="1.8"/>
+<text x="232.0" y="116" font-size="15" fill="#222" text-anchor="middle" font-weight="700">n = 1</text>
+<circle cx="232.0" cy="214" r="10" fill="#24507a"/><text x="232.0" y="219" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">3</text>
+<rect x="281.5" y="164" width="74" height="30" rx="4" fill="#e3ecf5" stroke="#24507a" stroke-width="1.1"/>
+<text x="318.5" y="184" font-size="15" fill="#222" text-anchor="middle" font-weight="400">n = 3</text>
+<rect x="281.5" y="130" width="74" height="30" rx="4" fill="#e3ecf5" stroke="#24507a" stroke-width="1.1"/>
+<text x="318.5" y="150" font-size="15" fill="#222" text-anchor="middle" font-weight="400">n = 2</text>
+<rect x="281.5" y="96" width="74" height="30" rx="4" fill="#e3ecf5" stroke="#24507a" stroke-width="1.1"/>
+<text x="318.5" y="116" font-size="15" fill="#222" text-anchor="middle" font-weight="400">n = 1</text>
+<rect x="281.5" y="62" width="74" height="30" rx="4" fill="#fbe6d6" stroke="#b8530f" stroke-width="1.8"/>
+<text x="318.5" y="82" font-size="15" fill="#222" text-anchor="middle" font-weight="700">n = 0</text>
+<circle cx="318.5" cy="214" r="10" fill="#b8530f"/><text x="318.5" y="219" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">4</text>
+<path d="M301.5 58 V40" stroke="#b8530f" stroke-width="2.6"/><path d="M301.5 34.0 L306.5 43.0 L296.5 43.0 Z" fill="#b8530f"/><text x="311.5" y="50" font-size="15" fill="#b8530f" text-anchor="start" font-weight="700">gives 1</text>
+<rect x="368.0" y="164" width="74" height="30" rx="4" fill="#e3ecf5" stroke="#24507a" stroke-width="1.1"/>
+<text x="405.0" y="184" font-size="15" fill="#222" text-anchor="middle" font-weight="400">n = 3</text>
+<rect x="368.0" y="130" width="74" height="30" rx="4" fill="#e3ecf5" stroke="#24507a" stroke-width="1.1"/>
+<text x="405.0" y="150" font-size="15" fill="#222" text-anchor="middle" font-weight="400">n = 2</text>
+<rect x="368.0" y="96" width="74" height="30" rx="4" fill="#fbe6d6" stroke="#b8530f" stroke-width="1.8"/>
+<text x="405.0" y="116" font-size="15" fill="#222" text-anchor="middle" font-weight="700">n = 1</text>
+<circle cx="405.0" cy="214" r="10" fill="#b8530f"/><text x="405.0" y="219" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">5</text>
+<path d="M388.0 92 V74" stroke="#b8530f" stroke-width="2.6"/><path d="M388.0 68.0 L393.0 77.0 L383.0 77.0 Z" fill="#b8530f"/><text x="398.0" y="84" font-size="15" fill="#b8530f" text-anchor="start" font-weight="700">gives 1</text>
+<rect x="454.5" y="164" width="74" height="30" rx="4" fill="#e3ecf5" stroke="#24507a" stroke-width="1.1"/>
+<text x="491.5" y="184" font-size="15" fill="#222" text-anchor="middle" font-weight="400">n = 3</text>
+<rect x="454.5" y="130" width="74" height="30" rx="4" fill="#fbe6d6" stroke="#b8530f" stroke-width="1.8"/>
+<text x="491.5" y="150" font-size="15" fill="#222" text-anchor="middle" font-weight="700">n = 2</text>
+<circle cx="491.5" cy="214" r="10" fill="#b8530f"/><text x="491.5" y="219" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">6</text>
+<path d="M474.5 126 V108" stroke="#b8530f" stroke-width="2.6"/><path d="M474.5 102.0 L479.5 111.0 L469.5 111.0 Z" fill="#b8530f"/><text x="484.5" y="118" font-size="15" fill="#b8530f" text-anchor="start" font-weight="700">gives 2</text>
+<rect x="541.0" y="164" width="74" height="30" rx="4" fill="#fbe6d6" stroke="#b8530f" stroke-width="1.8"/>
+<text x="578.0" y="184" font-size="15" fill="#222" text-anchor="middle" font-weight="700">n = 3</text>
+<circle cx="578.0" cy="214" r="10" fill="#b8530f"/><text x="578.0" y="219" font-size="14" fill="#fff" text-anchor="middle" font-weight="700">7</text>
+<path d="M561.0 160 V142" stroke="#b8530f" stroke-width="2.6"/><path d="M561.0 136.0 L566.0 145.0 L556.0 145.0 Z" fill="#b8530f"/><text x="571.0" y="152" font-size="15" fill="#b8530f" text-anchor="start" font-weight="700">gives 6</text>
+<text x="22" y="24" font-size="16" fill="#24507a" text-anchor="start" font-weight="700">Calls pile up</text>
+<text x="618" y="24" font-size="16" fill="#b8530f" text-anchor="end" font-weight="700">Calls finish, the top one first</text></svg>

@@ -27,7 +27,7 @@ h4 { font-size: 1em; margin: .9em 0 .2em; }
 h1, h2, h3, h4 { break-after: avoid; break-inside: avoid; }
 .new-page { break-before: page; margin-top: 0; }
 
-p { margin: 0 0 .65em; orphans: 3; widows: 3; }
+p { margin: 0 0 .65em; orphans: 2; widows: 2; }
 p:has(+ ul), p:has(+ ol), p:has(+ table), p:has(+ figure), p:has(+ div.math), p:has(+ pre) { break-after: avoid; }
 ul, ol { margin: 0 0 .8em; padding: 0 1.35em 0 0; padding-inline: 1.35em 0; }
 li { margin-bottom: .32em; break-inside: avoid; }
@@ -49,8 +49,12 @@ tr { break-inside: avoid; }
 
 blockquote { margin: .5em 0 .9em; padding: 0 1em; border: 0 solid var(--accent); border-inline-start-width: 2pt; break-inside: avoid; }
 pre { background: #f6f6f6; padding: .7em .9em; font-size: .85em; line-height: 1.45; white-space: pre-wrap; break-inside: avoid; }
-code { font-family: Consolas, "DejaVu Sans Mono", monospace; }
+code { font-family: Consolas, "DejaVu Sans Mono", monospace; font-size: .89em; }
+pre code { font-size: inherit; }
+code.short { white-space: nowrap; }
 .question, .keep { break-inside: avoid; }
 .two { columns: 2; column-gap: 8mm; }
+.two > :not(ul):not(ol) { break-inside: avoid; margin-top: 0; }
+.two li { break-before: auto !important; break-after: auto !important; }
 .math { max-width: 100%; }
 div.math { text-align: center; margin: .2em 0 .6em; break-inside: avoid; }

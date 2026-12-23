@@ -54,7 +54,7 @@ This skill does a few things differently:
 - **It reads first and asks second.** If your outline gives the exam format, you will not be asked about it.
 - **It explains names and terms where they appear,** so you never have to stop and search.
 - **It draws what is hard to picture,** in a style made for your course.
-- **It looks at its own pages.** A script finds split tables, headings left alone at the bottom of a page, content that runs off the paper and half-empty pages.
+- **It looks at its own pages.** A script finds split tables, headings left alone at the bottom of a page, content that is cut off and pages with too much empty space.
 - **It remembers what you said.** Your corrections go into a short `brief.md`, marked for this course or for every course.
 
 ## Install
@@ -96,7 +96,13 @@ They need Python 3.10 or newer.
 python -m pip install -r skills/cram-brulee/scripts/requirements.txt
 ```
 
-[WeasyPrint](https://doc.courtbouillon.org/weasyprint/stable/first_steps.html) makes the PDFs and needs the Pango library, which most Linux systems have. On macOS run `brew install pango`. On Windows, follow the WeasyPrint page above, or run `pip install playwright` and the script will use your installed Chrome or Edge. That second way has not been tested yet.
+[WeasyPrint](https://doc.courtbouillon.org/weasyprint/stable/first_steps.html) makes the PDFs and needs the Pango library:
+
+- **Linux:** most systems have Pango already.
+- **macOS:** run `brew install pango`.
+- **Windows:** run `python -m pip install playwright`, and the script uses your installed Chrome instead. Pages can break in slightly different places than in the examples.
+
+These three ways are [tested on every change](https://github.com/muhanad04/cram-brulee/actions/workflows/tests.yml).
 
 ## Use
 
@@ -136,7 +142,8 @@ All the course material in these examples was invented for this repository.
 | Example | What it shows |
 |---|---|
 | [Statistics](examples/statistics) | A missed fortnight, a returned quiz, formulas and charts. [Interview](examples/statistics/interview.md) · [Notes](examples/statistics/out/hypothesis-tests.pdf) · [Practice paper](examples/statistics/out/practice-paper.pdf) |
-| [The French Revolution](examples/history) | Bad notes turned into one chain of reasons for an essay. [Interview](examples/history/interview.md) · [Notes](examples/history/out/french-revolution.pdf) |
+| [The French Revolution](examples/history) | Bad notes turned into one chain of reasons for an essay, with questions to plan. [Interview](examples/history/interview.md) · [Notes](examples/history/out/french-revolution.pdf) |
+| [Recursion](examples/programming) | Notes for a programming exam on paper, made by an agent that had never seen the skill. It noticed a wrong number in the slides. [Interview](examples/programming/interview.md) · [Notes](examples/programming/out/week6-recursion.pdf) |
 | [Supply and demand, in Arabic](examples/arabic-economics) | A student who wanted no questions, and a page that reads from right to left. [Brief](examples/arabic-economics/brief.md) · [Notes](examples/arabic-economics/out/العرض-والطلب.pdf) |
 
 ## Practice papers you cannot guess
@@ -178,7 +185,7 @@ skills/cram-brulee/
     review.md           reviewing, trimming and handling feedback
   scripts/              render.py, exam.py, lint.py
   assets/               the two stylesheets
-examples/               three small courses with sources, briefs, notes and PDFs
+examples/               four small courses with sources, briefs, notes and PDFs
 docs/                   the art on this page, and the code that draws it
 tests/                  tests for the scripts
 ```

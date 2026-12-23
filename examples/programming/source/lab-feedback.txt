@@ -1,0 +1,4 @@
+Lab 6 feedback, 5/10
+- your function printed the result, it was supposed to RETURN it. (-3)
+- base case missing for the empty list (-2)
+- the trace is right!

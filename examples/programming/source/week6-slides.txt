@@ -1,0 +1,25 @@
+Week 6: Recursion
+[slide 1] A function that calls itself
+[slide 2] Base case / recursive case
+[slide 3]
+def fact(n):
+    if n == 0:
+        return 1
+    return n * fact(n - 1)
+[slide 4] Call stack. LIFO. Each call has its own frame (local variables)
+[slide 5] What happens without a base case?  RecursionError
+[slide 6]
+def total(items):
+    if not items:
+        return 0
+    return items[0] + total(items[1:])
+[slide 7] items[1:] creates a copy!  ***
+[slide 8] Fibonacci, two recursive calls -> tree of calls. fib(5) makes 25 calls
+[slide 9]
+def fib(n):
+    if n < 2:
+        return n
+    return fib(n-1) + fib(n-2)
+[slide 10] Recursion vs iteration. When to use which. Trees, nested lists
+[slide 11] flatten a nested list (done on the board)
+[slide 12] Tail recursion - Python does not optimise

@@ -86,6 +86,8 @@ The facts as a short story, the question the court or company faced, the decisio
 3. A trace: the values after each step, for one input.
 4. What breaks it, and the message you see.
 
+If the exam is on paper, practise what the hand has to do: a trace table to fill in, a bug to find where the code nearly works, and a function to write from its first line. Show how a good answer looks in handwriting, line by line.
+
 Run every piece of code before it goes into the notes, and paste the real output. *Draw* the data structure before and after.
 
 ## Practical and clinical skills

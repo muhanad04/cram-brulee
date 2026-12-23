@@ -8,7 +8,7 @@
 - Wording: paraphrase is enough
 - Style chosen: paragraphs for the chain of events, points for separate causes. No "Significance" lines
 - Look: black and red woodcut, like a printed poster. Red marks what pushed the Revolution further
-- Practice: one essay plan with an example paragraph
+- Practice: one essay plan with an example paragraph, and three more questions to plan
 
 ## Rules from feedback
 - Say why something matters inside the explanation, and never under a label (every course)

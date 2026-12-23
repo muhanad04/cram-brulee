@@ -6,7 +6,7 @@
 Writes out/<name>.pdf, one PNG per page and a contact sheet, and prints a layout
 report. Exit code 1 means a page has a real fault: a table, figure or question split
 over two pages, a heading or lead-in line left alone at the foot of a page, or content
-running off the paper. Half-empty pages and a broken page budget are reported as warnings.
+cut off, missing or running off the paper. Half-empty pages and a broken page budget are reported as warnings.
 
 Front matter (all optional): title, subtitle, lang, dir, page, accent, font, size,
 max_pages, css.
@@ -17,6 +17,7 @@ import argparse
 import base64
 import html
 import logging
+import os
 import re
 import sys
 import tempfile
@@ -47,6 +48,8 @@ KEEP_WHOLE = "table, figure, pre, .question, .keep"
 HEADINGS = "h1, h2, h3, h4"
 CHECK_DPI = 50
 EMPTY_PAGE = 0.30
+EMPTY_BEFORE_BREAK = 0.60  # a page that ends early because the next one was started on purpose
+RULER, RULER_MM = (250, 4, 6), 50  # a mark of known width, to notice a browser that shrinks the pages
 
 
 # ---------------------------------------------------------------- building
@@ -102,6 +105,12 @@ def pictures_to_figures(soup: BeautifulSoup) -> None:
 def page_html(body: str, meta: dict, extra_css: str = "", stylesheet: str = "notes.css") -> str:
     soup = BeautifulSoup(body, "html.parser")
     pictures_to_figures(soup)
+    for numbered in soup.select("ol[start]"):  # WeasyPrint does not read the start attribute
+        first = int(numbered["start"]) - 1
+        numbered["style"] = f"{numbered.get('style', '')};counter-reset:list-item {first}"
+    for code in soup.select(":not(pre) > code"):
+        if len(code.get_text()) <= 24:
+            code["class"] = [*code.get("class", []), "short"]
     lang = str(meta.get("lang", "en"))
     direction = meta.get("dir") or ("rtl" if lang.split("-")[0] in {"ar", "fa", "he", "ur"} else "ltr")
     page = str(meta.get("page", "A4"))
@@ -167,7 +176,14 @@ def weasyprint_pdf(document: str, base: Path, target: Path) -> None:
 
 
 def chromium_pdf(document: str, base: Path, target: Path) -> None:
-    from playwright.sync_api import Error, sync_playwright
+    try:
+        from playwright.sync_api import Error, sync_playwright
+    except ImportError:
+        sys.exit(
+            "No PDF engine. Install Pango, which WeasyPrint needs (macOS: brew install pango, "
+            "Debian and Ubuntu: apt install libpango-1.0-0 libpangoft2-1.0-0), "
+            "or run: python -m pip install playwright, to use Chrome or Edge."
+        )
 
     source = base / f".{target.stem}.render.html"  # beside the notes, so relative pictures load
     source.write_text(document, encoding="utf-8")
@@ -193,6 +209,8 @@ def chromium_pdf(document: str, base: Path, target: Path) -> None:
 def pick_engine(name: str):
     if name == "chromium":
         return chromium_pdf
+    if sys.platform == "darwin":  # Python does not look in Homebrew's folder by itself
+        os.environ.setdefault("DYLD_FALLBACK_LIBRARY_PATH", "/opt/homebrew/lib:/usr/local/lib:/usr/lib")
     try:
         import weasyprint  # noqa: F401
     except (ImportError, OSError) as error:  # OSError: Pango is missing, which is common on Windows
@@ -255,6 +273,9 @@ def paint_blocks(document: str) -> tuple[str, dict, list, list]:
         "box-shadow:none!important}img,svg{visibility:hidden!important}::marker{color:transparent!important}"
         "@page{@bottom-center{content:none}@bottom-left{content:none}@bottom-right{content:none}}"
     )
+    ruler = soup.new_tag("div")
+    ruler["style"] = f"position:absolute;top:0;left:0;width:{RULER_MM}mm;height:2mm;background:rgb{RULER}!important"
+    soup.body.insert(0, ruler)
     style = soup.new_tag("style")
     style.string = hide
     soup.head.append(style)
@@ -268,19 +289,27 @@ def check_blocks(document: str, base: Path, engine, workdir: Path, report: Repor
     engine(painted, base, target)
     images = page_images(target, CHECK_DPI)
     target.unlink()
+    rows = [sum(first.getpixel((x, y)) == RULER for x in range(first.width)) for first in images[:1] for y in range(first.height)]
+    if max(rows) < RULER_MM / 25.4 * CHECK_DPI * 0.96:
+        report.faults.append("something is wider than the paper, so the browser shrank every page: look for a wide table or picture")
     where: dict[tuple, list[int]] = {}
     for number, image in enumerate(images, 1):
         for count, colour in image.getcolors(image.width * image.height):
             if count >= 12:
                 where.setdefault(colour, []).append(number)
         edge = {image.getpixel((x, y)) for x in (0, image.width - 1) for y in range(image.height)}
+        edge |= {image.getpixel((x, y)) for x in range(image.width) for y in (0, image.height - 1)}
         for colour in edge & names.keys():
             report.faults.append(f"page {number}: {names[colour]} runs off the paper")
     for colour, name in names.items():
         pages = where.get(colour, [])
         if len(pages) > 1:
             report.faults.append(f"pages {pages[0]}-{pages[-1]}: {name} is split")
+        if not pages:
+            report.faults.append(f"{name} is missing from the pages")
     for name, heading, follower in heads:
+        if not where.get(heading):
+            report.faults.append(f"{name} is missing from the pages")
         if where.get(heading) and where.get(follower) and where[heading][-1] < where[follower][0]:
             report.faults.append(f"page {where[heading][-1]}: {name} is alone at the foot of the page")
     return {where[colour][0] for colour in openers if colour in where}
@@ -291,7 +320,8 @@ def check_space(images: list[Image.Image], started: set[int], report: Report) ->
         body = image.convert("L").crop((0, 0, image.width, int(image.height * 0.93)))
         box = body.point(lambda value: 255 if value < 235 else 0).getbbox()
         empty = 1 - (box[3] if box else 0) / body.height
-        if number < len(images) and number + 1 not in started and empty > EMPTY_PAGE:
+        allowed = EMPTY_BEFORE_BREAK if number + 1 in started else EMPTY_PAGE
+        if number < len(images) and empty > allowed:
             report.warnings.append(f"page {number}: the bottom {empty:.0%} is empty")
         if number == len(images) > 1 and number not in started and empty > 0.80:
             report.warnings.append(f"page {number}: the last page holds only a few lines")

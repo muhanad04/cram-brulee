@@ -108,3 +108,11 @@ A plan that argues this and does not only tell the story:
 An example paragraph, with the reason in every sentence:
 
 > The oath of 1790 made the Revolution more radical because it gave its enemies popular support. Before the oath, opposition came mainly from nobles who had lost their privileges, and they were few. When about half of the parish priests refused to swear, many villages took their side, so the Assembly was now facing ordinary people. It answered by treating these priests as traitors, and this pushed Catholic regions such as the Vendée further away. When war came, the government could therefore point to enemies inside France as well as outside it, and this was the situation that made the Terror seem necessary.
+
+## Three more questions to plan
+
+These use the same events, but each needs a different argument.
+
+1. *"War caused the Terror, and ideas did not." How far do you agree?* Lefebvre and Furet stand on opposite sides here, so give each of them a paragraph before you decide.
+2. *Why did the monarchy fall in 1792?* The answer ends in September 1792, so the Terror stays out. The oath, Varennes and the war are its three steps.
+3. *How important were ordinary people?* Follow the crowds of 1789 and 1792, and then the Vendée, where ordinary people fought against the Revolution.

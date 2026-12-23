@@ -83,7 +83,7 @@ People cannot describe the style they want, but they recognise it at once. When 
 - **A**, short points, one idea each, every point a full sentence
 - **B**, a short explanation in paragraphs that starts from an everyday situation
 
-Then ask: "Which would you rather read twenty pages of?" Both versions must be good, because the test is about taste. Do not include a bad one as a decoy. This may replace the question about looks or the one about old notes, and it counts as one of the four.
+Then ask: "Which would you rather read twenty pages of?" Both versions must be good, because the test is about taste. Do not include a bad one as a decoy. Their choice decides the general feel and goes before the advice on points and paragraphs in [writing.md](writing.md), but steps, lists of types and comparisons stay easy to scan in both. This may replace the question about looks or the one about old notes, and it counts as one of the four.
 
 ## Defaults
 
@@ -118,6 +118,11 @@ Save this as `brief.md` beside the notes. Leave out lines that do not apply.
 - Look: <art direction, accent colour, what each colour means, recurring characters or examples>
 - Practice:
 - Assumed, not confirmed:
+
+## Coverage
+
+| Source and page | Topic | Where it is in the notes |
+|---|---|---|
 
 ## Rules from feedback
 - <rule in plain words> (this course | every course)

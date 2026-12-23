@@ -48,15 +48,25 @@ def test_split_table_is_found(engine, tmp_path):
 def test_wide_table_is_found(engine, tmp_path):
     cells = "|".join(["unbreakable_long_word_in_a_cell"] * 9)
     report = layout(engine, tmp_path, f"|{cells}|\n|{'---|' * 9}\n|{cells}|\n")
-    assert any("runs off the paper" in fault for fault in report.faults)
+    # WeasyPrint lets the table run off the paper, and Chrome shrinks every page until it fits
+    assert any("runs off the paper" in fault or "wider than the paper" in fault for fault in report.faults)
+
+
+def test_block_cut_away_by_css_is_found(engine, tmp_path):
+    hidden = '<div style="height:0;overflow:hidden"><h2>Lost heading</h2><p>Lost text.</p></div>'
+    report = layout(engine, tmp_path, f"## Kept\n\nText.\n\n{hidden}\n")
+    assert any("Lost heading" in fault and "missing" in fault for fault in report.faults)
 
 
 def test_empty_page_is_a_warning_unless_it_was_asked_for(engine, tmp_path):
     tall = '<figure style="height:200mm">x</figure>'
     pushed = layout(engine, tmp_path, f"{LOREM}\n\n{LOREM}\n\n{tall}\n")
     assert any("page 1: the bottom" in warning for warning in pushed.warnings)
-    asked = layout(engine, tmp_path, f"{LOREM}\n\n{{.new-page}}\n## Answers\n\nYes.\n")
+    text = f"{LOREM}\n\n" * 6
+    asked = layout(engine, tmp_path, f"{text}{{.new-page}}\n## Answers\n\nYes.\n")
     assert asked.pages == 2 and not asked.warnings
+    wasted = layout(engine, tmp_path, f"{LOREM}\n\n{{.new-page}}\n## Answers\n\nYes.\n")
+    assert any("page 1: the bottom" in warning for warning in wasted.warnings)
 
 
 def test_page_budget(engine, tmp_path):
@@ -72,6 +82,11 @@ def test_figure_width_and_caption(tmp_path):
     source.write_text('![a cell](cell.svg "One cell."){width=60%}\n', encoding="utf-8")
     html = render.page_html(*reversed(render.read_source(source)))
     assert "<figcaption>One cell.</figcaption>" in html and "width:60%" in html
+
+
+def test_lists_can_go_on_after_a_paragraph():
+    html = render.page_html(render.markdown().render("1. one\n2. two\n\nA pause.\n\n3. three\n"), {})
+    assert "counter-reset:list-item 2" in html
 
 
 def test_prices_are_not_formulas():

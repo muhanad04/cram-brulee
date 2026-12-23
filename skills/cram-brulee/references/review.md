@@ -30,7 +30,7 @@ Give each a mark from 1 to 10, as somebody who is looking for faults. A 10 means
 | Pages | Nothing split, crowded or stranded, and the space is even |
 | Fits the brief | Does what the student chose, including every rule from feedback |
 
-Fix the lowest and score again. Stop when all are an honest 10, or when a full round finds nothing you can improve, and tell the student which ones stayed below 10 and why. Raising a score without changing the notes helps nobody.
+Fix the lowest and score again. Stop when all are an honest 10, or when a full round finds nothing you can improve. An honest 8 is a good result to report and an invented 10 is not. Then hand over, and tell the student which ones stayed below 10 and why. Raising a score without changing the notes helps nobody.
 
 ## Trimming notes
 

@@ -44,6 +44,7 @@ ADVICE = {
     "advert": "sounds like an advert",
     "contrast": "check that both halves say something",
 }
+COMMON = set("a an and but for how i if in it no not now of on or so that the then there this what when where which who why yes you".split())
 LONG_SENTENCE, LONG_PARAGRAPH, LONG_ITEM, LONG_HEADING = 34, 85, 60, 10
 SENTENCE_END = re.compile(r"(?<=[.!?؟。])[\"”’)»]*\s+")
 
@@ -117,7 +118,8 @@ def first_mentions(text: str) -> list[str]:
             continue
         for sentence in SENTENCE_END.split(content):
             terms = [term for term in bold if term and term in sentence]
-            for term in [*terms, *re.findall(name, sentence)]:
+            names = [re.sub(r"['’]s$", "", term) for term in re.findall(name, sentence)]
+            for term in [*terms, *(term for term in names if term.lower() not in COMMON)]:
                 if term.lower() not in seen:
                     seen.add(term.lower())
                     out.append(f"{line}: {term}\n      {sentence[:170]}")
